@@ -1,9 +1,10 @@
 NAME = fractol
 CC = cc
-CFLAGS = -Wall -Werror -Wextra -g -lm
+CC_FLAGS = -Wall -Werror -Wextra -g
+MLX_FLAGS = -lm -lXext -lX11
 SRCS_DIR = srcs/
 BONUS_SRCS_DIR = bonus_srcs/
-SRCS =	main.c
+SRCS =			main.c
 BONUS_SRCS =	main_bonus.c
 SRCS := $(addprefix $(SRCS_DIR), $(SRCS))
 BONUS_SRCS := $(addprefix $(BONUS_SRCS_DIR), $(BONUS_SRCS))
@@ -12,23 +13,25 @@ OBJS = $(SRCS:$(SRCS_DIR)%.c=$(OBJS_DIR)%.o)
 BONUS_OBJS = $(BONUS_SRCS:$(BONUS_SRCS_DIR)%.c=$(OBJS_DIR)%.o)
 
 LIBFT = libft/libft.a
+MLX = minilibx/libmlx_Linux.a
 
 all: subdir $(NAME)
 	@echo "fractol created!"
 
 $(NAME): $(OBJS)
 	@echo "Creating program."
-	@$(CC) $(CFLAGS) $(OBJS) $(LIBFT) -o $(NAME)
+	@cd minilibx && ./configure && cd ..
+	@$(CC) $(CC_FLAGS) $(MLX_FLAGS) $(OBJS) $(LIBFT) $(MLX) -o $(NAME)
 
 $(OBJS_DIR)%.o: $(SRCS_DIR)%.c
 	@echo "Compiling mandatory part .c files..."
 	@mkdir -p $(OBJS_DIR)
-	@$(CC) $(CFLAGS) -c $< -o $@
+	@$(CC) $(CC_FLAGS) -c $< -o $@
 
 $(OBJS_DIR)%.o: $(BONUS_SRCS_DIR)%.c
 	@echo "Compiling bonus part .c files..."
 	@mkdir -p $(OBJS_DIR)
-	@$(CC) $(CFLAGS) -c $< -o $@
+	@$(CC) $(CC_FLAGS) -c $< -o $@
 
 clean:
 	@echo "Removing object files."
@@ -45,11 +48,9 @@ re: fclean all
 subdir:
 	@echo "Fetching libft."
 	@$(MAKE) -C libft
-	@echo "Fetching minilibx."
-	@$(MAKE) -C minilibx
 
 bonus: subdir $(BONUS_OBJS)
-	@$(CC) $(CFLAGS) $(BONUS_OBJS) $(LIBFT) -o $(NAME)
+	@$(CC) $(CC_FLAGS) $(BONUS_OBJS) $(LIBFT) -o $(NAME)
 
 re_bonus: fclean bonus
 
