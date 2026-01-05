@@ -4,7 +4,9 @@ CC_FLAGS = -Wall -Werror -Wextra -g
 MLX_FLAGS = -lm -lXext -lX11
 SRCS_DIR = srcs/
 BONUS_SRCS_DIR = bonus_srcs/
-SRCS =			main.c
+SRCS =			main.c \
+				key_inputs.c \
+				mouse_inputs.c
 BONUS_SRCS =	main_bonus.c
 SRCS := $(addprefix $(SRCS_DIR), $(SRCS))
 BONUS_SRCS := $(addprefix $(BONUS_SRCS_DIR), $(BONUS_SRCS))
