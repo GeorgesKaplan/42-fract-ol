@@ -6,7 +6,8 @@ SRCS_DIR = srcs/
 BONUS_SRCS_DIR = bonus_srcs/
 SRCS =			main.c \
 				key_inputs.c \
-				mouse_inputs.c
+				mouse_inputs.c \
+				error_handling.c
 BONUS_SRCS =	main_bonus.c
 SRCS := $(addprefix $(SRCS_DIR), $(SRCS))
 BONUS_SRCS := $(addprefix $(BONUS_SRCS_DIR), $(BONUS_SRCS))
