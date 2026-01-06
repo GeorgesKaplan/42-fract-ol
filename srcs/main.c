@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 11:41:36 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/06 18:22:15 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/06 18:32:36 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -130,7 +130,7 @@ int	main(int ac, char *av[])
 	if (is_number(av[1]))
 		ft_printf("%s is a valid number.\n", av[1]);
 	else
-		ft_printf("%s is not a valid number.\n", av[1]);
+		ft_printf("%s is NOT a valid number.\n", av[1]);
 
 	// t_data	data;
 

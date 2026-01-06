@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/06 15:21:51 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/06 18:27:30 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/06 18:31:03 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,8 +47,8 @@ int	is_number(char *str)
 	if (is_string_empty(str))
 		return (0);
 	if (is_operator(str[0]) && str[1] == '\0')
-	i = 0;
 		return (0);
+	i = 0;
 	while (is_space(str[i]))
 		i++;
 	if (is_operator(str[i]))
