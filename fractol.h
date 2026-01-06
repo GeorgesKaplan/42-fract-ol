@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 11:42:27 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/06 13:57:53 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/06 18:16:29 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,15 @@ typedef struct s_data
 	void	*win;
 	void	*img;
 
+	char	*pixels;
+	int		pixel_bits;
+	int		line_bytes;
+	int		endian;
+
 	char	*set;
+	double	c_real;
+	double	c_imaginary;
+
 	int		precision;
 	double	x_shift;
 	double	y_shift;
@@ -81,6 +89,8 @@ void	on_scroll_down(t_data *data);
 int		validate_input(int ac, char *av[]);
 void	print_instructions(void);
 int		free_exit(t_data *data);
+double	ft_atod(char *str);
+int		is_number(char *str);
 
 void	print_data(t_data *data);
 
