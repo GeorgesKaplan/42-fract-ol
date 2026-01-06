@@ -1,6 +1,6 @@
 NAME = fractol
 CC = cc
-CC_FLAGS = -Wall -Werror -Wextra -g
+CC_FLAGS = -Wall -Werror -Wextra -g #-fsanitize=address
 MLX_FLAGS = -lm -lXext -lX11
 SRCS_DIR = srcs/
 BONUS_SRCS_DIR = bonus_srcs/

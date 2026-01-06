@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 11:42:27 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/06 11:34:57 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/06 13:57:53 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,16 +19,45 @@
 # include <X11/X.h>
 # include <X11/keysym.h>
 
+# include <stdio.h>
+
 # define WIN_X 720
 # define WIN_Y 430
-# define SCROLL_UP 4
-# define SCROLL_DOWN 5
+# define PRECISION 20
+# define PLANE_SHIFT 0.2
+# define ZOOM_FACTOR 0.1
+
+/* COLORS */
+# define BLACK		0x000000
+# define WHITE		0xFFFFFF
+# define RED		0xFF0000
+# define GREEN		0x00FF00
+# define BLUE		0x0000FF
+# define AQUA		0x33CCCC
+# define BLAZE		0xFF6600
+# define FUSCHIA	0xFF00FF
+# define LIME		0xCCFF00
+# define PINK		0xFF66BB
+# define PURPLE		0x660066
+# define REGAL_BLUE	0x0066FF
+# define SCARLET	0xFF3300
+
 typedef struct s_data
 {
-	void *mlx;
-	void *win;
-	void *img;
+	void	*mlx;
+	void	*win;
+	void	*img;
+
+	char	*set;
+	int		precision;
+	double	x_shift;
+	double	y_shift;
+	double	scale;
 }	t_data;
+
+/*=============== SETS ===============*/
+
+void	draw_fractal(t_data *data);
 
 /*============ KEY INPUTS ============*/
 
@@ -41,18 +70,18 @@ void	on_down_pressed(t_data *data);
 void	on_right_pressed(t_data *data);
 void	on_left_pressed(t_data *data);
 
+/*=========== MOUSE INPUTS ===========*/
 
-/*=========== MOUSE BUTTONS ===========*/
-
-int		mouse_input(int mouse_button, t_data *data);
+int		mouse_input(int mouse_button, int x, int y, t_data *data);
 void	on_scroll_up(t_data *data);
 void	on_scroll_down(t_data *data);
 
 /*=========== ### ===========*/
 
-void	clear_win_struct(t_data *data);
 int		validate_input(int ac, char *av[]);
 void	print_instructions(void);
 int		free_exit(t_data *data);
+
+void	print_data(t_data *data);
 
 #endif
