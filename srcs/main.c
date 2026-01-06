@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 11:41:36 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/05 17:17:52 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/06 11:17:35 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,11 +56,11 @@ void	draw_fractal(char *set)
 
 }
 
-t_window	*init_window(void)
+t_data	*init_data(void)
 {
-	t_window	*window;
+	t_data	*window;
 
-	window = malloc(sizeof(t_window));
+	window = malloc(sizeof(t_data));
 	if (!window)
 		return (NULL);
 	window->mlx = mlx_init();
@@ -70,32 +70,35 @@ t_window	*init_window(void)
 	return (window);
 }
 
-void	free_exit(t_window *display)
+int	free_exit(t_data *data)
 {
-	mlx_destroy_image(display->mlx, display->img);
-	mlx_destroy_window(display->mlx, display->win);
-	mlx_destroy_display(display->mlx);
-	clear_win_struct(display);
+	mlx_destroy_image(data->mlx, data->img);
+	mlx_destroy_window(data->mlx, data->win);
+	mlx_destroy_display(data->mlx);
+	clear_win_struct(data);
+	return (1);
 }
 
 
 
 int	main(int ac, char *av[])
 {
-	t_window	*display;
+	t_data	*data;
 
 	if (!validate_input(ac, av))
 		return (0);
-	display = init_window();
+	data = init_data();
 
 	//TEST
-	draw_image(display->mlx, display->win, display->img);
+	draw_image(data->mlx, data->win, data->img);
 
 	draw_fractal(av[1]);
 	//END TEST
 
-	mlx_mouse_hook(display->win, mouse_input, display);
-	mlx_key_hook(display->win, key_input, display);
-	mlx_loop(display->mlx);
-	free_exit(display);
+	mlx_mouse_hook(data->win, mouse_input, data);
+	mlx_key_hook(data->win, key_input, data);
+	mlx_hook(data->win, DestroyNotify,
+		StructureNotifyMask, free_exit, data);
+	mlx_loop(data->mlx);
+	free_exit(data);
 }
