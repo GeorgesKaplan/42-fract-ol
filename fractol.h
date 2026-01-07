@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 11:42:27 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/07 15:16:45 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/07 17:22:49 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,7 @@
 # define PRECISION 20
 # define PLANE_SHIFT 0.2
 # define ZOOM_FACTOR 0.1
+# define PSYCH_FACTOR 4
 
 /* COLORS */
 # define BLACK		0x000000
@@ -89,10 +90,10 @@ int		key_input(int keycode, t_data *data);
 void	on_escape_pressed(t_data *data);
 void	on_plus_pressed(t_data *data);
 void	on_minus_pressed(t_data *data);
-void	on_up_pressed(t_data *data);
-void	on_down_pressed(t_data *data);
-void	on_right_pressed(t_data *data);
-void	on_left_pressed(t_data *data);
+// void	on_up_pressed(t_data *data);
+// void	on_down_pressed(t_data *data);
+// void	on_right_pressed(t_data *data);
+// void	on_left_pressed(t_data *data);
 
 /*=========== MOUSE INPUTS ===========*/
 

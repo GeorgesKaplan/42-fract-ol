@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/07 12:20:19 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/07 16:05:32 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/07 16:30:46 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ void	calc_mandelbrot(t_data *data)
 	if (i == data->precision)
 		set_pixel_color(data, data->pos_x, data->pos_y, BLACK);
 	else
-		set_pixel_color(data, data->pos_x, data->pos_y, (REGAL_BLUE * i * 4));
+		set_pixel_color(data, data->pos_x, data->pos_y, (REGAL_BLUE * i * PSYCH_FACTOR));
 }
 
 int	draw_mandelbrot(t_data *data)
