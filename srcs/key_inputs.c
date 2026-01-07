@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/05 13:05:35 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/06 13:53:10 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/07 17:38:38 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,16 +20,16 @@ int	key_input(int keycode, t_data *data)
 		on_plus_pressed(data);
 	else if (keycode == XK_minus || keycode == XK_KP_Subtract)
 		on_minus_pressed(data);
-	else if (keycode == XK_Up || keycode == XK_KP_Up)
-		on_up_pressed(data);
-	else if (keycode == XK_Down || keycode == XK_KP_Down)
-		on_down_pressed(data);
-	else if (keycode == XK_Right || keycode == XK_KP_Right)
-		on_right_pressed(data);
-	else if (keycode == XK_Left || keycode == XK_KP_Left)
-		on_left_pressed(data);
+	// else if (keycode == XK_Up || keycode == XK_KP_Up)
+	// 	on_up_pressed(data);
+	// else if (keycode == XK_Down || keycode == XK_KP_Down)
+	// 	on_down_pressed(data);
+	// else if (keycode == XK_Right || keycode == XK_KP_Right)
+	// 	on_right_pressed(data);
+	// else if (keycode == XK_Left || keycode == XK_KP_Left)
+	// 	on_left_pressed(data);
 	else if (keycode == XK_f)
-		ft_printf("Fullscreen\n");
+		ft_printf("Fullscreen\n"); //TODO in bonus? + psych factor
 	else if (keycode == XK_p)
 		print_data(data);
 	return (keycode);

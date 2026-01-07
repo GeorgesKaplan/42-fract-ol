@@ -6,11 +6,27 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/07 12:20:19 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/07 16:30:46 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/07 17:39:48 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../fractol.h"
+
+static void	_calc_mandelbrot(t_data *data, int *i, double *tmp)
+{
+	while (*i < data->precision)
+	{
+		*tmp = data->z_real * data->z_real - data->z_imaginary
+			* data->z_imaginary + data->c_real;
+		data->z_imaginary = 2.0 * data->z_real
+			* data->z_imaginary + data->c_imaginary;
+		data->z_real = *tmp;
+		if (data->z_real * data->z_real + data->z_imaginary
+			* data->z_imaginary >= __DBL_MAX__)
+			break ;
+		*i += 1;
+	}
+}
 
 void	calc_mandelbrot(t_data *data)
 {
@@ -22,23 +38,12 @@ void	calc_mandelbrot(t_data *data)
 	data->z_imaginary = 0;
 	data->c_real = (data->pos_x / data->scale) + data->x_shift;
 	data->c_imaginary = (data->pos_y / data->scale) + data->y_shift;
-	while (++i < data->precision)
-	{
-		tmp = data->z_real * data->z_real -
-			data->z_imaginary * data->z_imaginary
-			+ data->c_real;
-		data->z_imaginary = 2.0 * data->z_real *
-			data->z_imaginary + data->c_imaginary;
-		data->z_real = tmp;
-		if (data->z_real * data->z_real +
-			data->z_imaginary * data->z_imaginary
-			>= __DBL_MAX__)
-			break ;
-	}
+	_calc_mandelbrot(data, &i, &tmp);
 	if (i == data->precision)
 		set_pixel_color(data, data->pos_x, data->pos_y, BLACK);
 	else
-		set_pixel_color(data, data->pos_x, data->pos_y, (REGAL_BLUE * i * PSYCH_FACTOR));
+		set_pixel_color(data, data->pos_x, data->pos_y,
+			(PINK * PSYCH_FACTOR) * i);
 }
 
 int	draw_mandelbrot(t_data *data)
@@ -55,7 +60,6 @@ int	draw_mandelbrot(t_data *data)
 		data->pos_x++;
 		data->pos_y = 0;
 	}
-	// ft_printf("Finished drawing mandelbrot\n");
 	mlx_put_image_to_window(data->mlx, data->win, data->img, 0, 0);
 	return (0);
 }

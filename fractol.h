@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 11:42:27 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/07 17:22:49 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/07 17:37:42 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,9 +97,9 @@ void	on_minus_pressed(t_data *data);
 
 /*=========== MOUSE INPUTS ===========*/
 
-int		mouse_input(int mouse_button, int x, int y, t_data *data);
-void	on_scroll_up(t_data *data);
-void	on_scroll_down(t_data *data);
+// int		mouse_input(int mouse_button, int x, int y, t_data *data);
+// void	on_scroll_up(t_data *data);
+// void	on_scroll_down(t_data *data);
 
 /*============== UTILS ==============*/
 

@@ -9,10 +9,10 @@ SRCS =			main.c \
 				mandelbrot_set.c \
 				input_processing.c \
 				key_inputs.c \
-				mouse_inputs.c \
 				utils.c
-BONUS_SRCS =	main_bonus.c
-				more_key_inputs_bonus.c \
+# BONUS_SRCS =	main_bonus.c \
+# 				mouse_inputs.c \
+# 				more_key_inputs_bonus.c
 SRCS := $(addprefix $(SRCS_DIR), $(SRCS))
 BONUS_SRCS := $(addprefix $(BONUS_SRCS_DIR), $(BONUS_SRCS))
 OBJS_DIR = objs/
