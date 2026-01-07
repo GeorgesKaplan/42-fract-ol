@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 11:41:36 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/07 12:49:18 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/07 12:52:50 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,22 +30,6 @@ void	print_data(t_data *data)
 		data->pixels, data->pixel_bits, data->line_bytes, data->endian,
 		data->set, data->c_real, data->c_imaginary, data->z_real, data->z_imaginary,
 		data->precision, data->x_shift, data->y_shift, data->scale);
-}
-
-void	parse_input(t_data *data, char *av[])
-{
-	data->set = av[1];
-	if (ft_strncmp(data->set, "julia", 5) == 0)
-	{
-		data->c_real = ft_atod(av[2]);
-		data->c_imaginary = ft_atod(av[3]);
-	}
-	else if (ft_strncmp(data->set, "mandelbrot", 10) == 0)
-	{
-		data->set = av[1];
-		data->c_real = 0;
-		data->c_imaginary = 0;
-	}
 }
 
 void	init_data(t_data *data)

@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 11:42:27 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/07 12:48:26 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/07 12:53:18 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,6 +77,12 @@ void	draw_fractal(t_data *data);
 void	calc_mandelbrot(t_data *data);
 int		draw_mandelbrot(t_data *data);
 
+/*========= INPUT PROCESSING =========*/
+
+int		validate_input(int ac, char *av[]);
+void	parse_input(t_data *data, char *av[]);
+void	print_instructions(void);
+
 /*============ KEY INPUTS ============*/
 
 int		key_input(int keycode, t_data *data);
@@ -93,11 +99,6 @@ void	on_left_pressed(t_data *data);
 int		mouse_input(int mouse_button, int x, int y, t_data *data);
 void	on_scroll_up(t_data *data);
 void	on_scroll_down(t_data *data);
-
-/*========== ERROR HANDLING ==========*/
-
-int		validate_input(int ac, char *av[]);
-void	print_instructions(void);
 
 /*============== UTILS ==============*/
 
