@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/07 12:20:19 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/07 12:33:39 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/07 16:05:32 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 void	calc_mandelbrot(t_data *data)
 {
 	int		i;
-	double	buff_x;
+	double	tmp;
 
 	i = 0;
 	data->z_real = 0;
@@ -24,21 +24,21 @@ void	calc_mandelbrot(t_data *data)
 	data->c_imaginary = (data->pos_y / data->scale) + data->y_shift;
 	while (++i < data->precision)
 	{
-		buff_x = data->z_real * data->z_real -
+		tmp = data->z_real * data->z_real -
 			data->z_imaginary * data->z_imaginary
 			+ data->c_real;
 		data->z_imaginary = 2.0 * data->z_real *
 			data->z_imaginary + data->c_imaginary;
-		data->z_real = buff_x;
+		data->z_real = tmp;
 		if (data->z_real * data->z_real +
 			data->z_imaginary * data->z_imaginary
 			>= __DBL_MAX__)
 			break ;
 	}
 	if (i == data->precision)
-		place_pixel(data, data->pos_x, data->pos_y, BLACK);
+		set_pixel_color(data, data->pos_x, data->pos_y, BLACK);
 	else
-		place_pixel(data, data->pos_x, data->pos_y, WHITE); //(data->color * i * 4));
+		set_pixel_color(data, data->pos_x, data->pos_y, (REGAL_BLUE * i * 4));
 }
 
 int	draw_mandelbrot(t_data *data)
@@ -55,6 +55,7 @@ int	draw_mandelbrot(t_data *data)
 		data->pos_x++;
 		data->pos_y = 0;
 	}
+	// ft_printf("Finished drawing mandelbrot\n");
 	mlx_put_image_to_window(data->mlx, data->win, data->img, 0, 0);
 	return (0);
 }

@@ -5,12 +5,13 @@ MLX_FLAGS = -lm -lXext -lX11
 SRCS_DIR = srcs/
 BONUS_SRCS_DIR = bonus_srcs/
 SRCS =			main.c \
+				draw.c \
+				mandelbrot_set.c \
+				input_processing.c \
 				key_inputs.c \
 				more_key_inputs.c \
 				mouse_inputs.c \
-				error_handling.c \
-				utils.c \
-				mandelbrot_set.c
+				utils.c
 BONUS_SRCS =	main_bonus.c
 SRCS := $(addprefix $(SRCS_DIR), $(SRCS))
 BONUS_SRCS := $(addprefix $(BONUS_SRCS_DIR), $(BONUS_SRCS))

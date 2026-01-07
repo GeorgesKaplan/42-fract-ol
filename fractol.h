@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 11:42:27 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/07 12:53:18 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/07 15:16:45 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@
 # include <stdio.h>
 
 # define WIN_X 720
-# define WIN_Y 430
+# define WIN_Y 480
 # define PRECISION 20
 # define PLANE_SHIFT 0.2
 # define ZOOM_FACTOR 0.1
@@ -48,7 +48,7 @@ typedef struct s_data
 	void	*win;
 	void	*img;
 
-	char	*pixels;
+	char	*pixels_buffer;
 	int		pixel_bits;
 	int		line_bytes;
 	int		endian;
@@ -69,7 +69,7 @@ typedef struct s_data
 
 /*=============== DRAW ===============*/
 
-void	place_pixel(t_data *data, int x, int y, int color);
+void	set_pixel_color(t_data *data, int x, int y, int color);
 void	draw_fractal(t_data *data);
 
 /*========== MANDELBROT SET ==========*/
