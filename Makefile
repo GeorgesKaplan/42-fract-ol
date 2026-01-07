@@ -9,7 +9,8 @@ SRCS =			main.c \
 				more_key_inputs.c \
 				mouse_inputs.c \
 				error_handling.c \
-				utils.c
+				utils.c \
+				mandelbrot_set.c
 BONUS_SRCS =	main_bonus.c
 SRCS := $(addprefix $(SRCS_DIR), $(SRCS))
 BONUS_SRCS := $(addprefix $(BONUS_SRCS_DIR), $(BONUS_SRCS))

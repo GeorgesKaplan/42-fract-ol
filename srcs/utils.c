@@ -6,11 +6,21 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/06 15:21:51 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/06 18:31:03 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/07 12:48:48 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../fractol.h"
+
+int	free_exit(t_data *data)
+{
+	mlx_destroy_image(data->mlx, data->img);
+	mlx_destroy_window(data->mlx, data->win);
+	mlx_destroy_display(data->mlx);
+	free(data->mlx);
+	data = NULL;
+	return (1);
+}
 
 double	ft_atod(char *str)
 {
@@ -25,7 +35,7 @@ double	ft_atod(char *str)
 	pow = 1;
 	while (is_space(*str))
 		str++;
-	while (is_operator(*str))
+	while (is_sign(*str))
 		if (*str++ == '-')
 			sign = -sign;
 	while (*str && *str != '.')
@@ -40,26 +50,46 @@ double	ft_atod(char *str)
 	return ((int_part + fract_part) * sign);
 }
 
+static int	is_number_check(char *str, int *i, int *has_digit,
+	int *has_decimal_point)
+{
+	while (str[*i])
+	{
+		if (ft_isdigit(str[*i]))
+			*has_digit = 1;
+		else if (str[*i] == '.')
+		{
+			if (*has_decimal_point)
+				return (0);
+			*has_decimal_point = 1;
+		}
+		else if (is_space(str[*i]))
+			break ;
+		else
+			return (0);
+		*i += 1;
+	}
+	return (1);
+}
+
 int	is_number(char *str)
 {
-	size_t	i;
+	int	i;
+	int	has_digit;
+	int	has_decimal_point;
 
-	if (is_string_empty(str))
-		return (0);
-	if (is_operator(str[0]) && str[1] == '\0')
+	if (!str)
 		return (0);
 	i = 0;
+	has_digit = 0;
+	has_decimal_point = 0;
 	while (is_space(str[i]))
 		i++;
-	if (is_operator(str[i]))
+	if (is_sign(str[i]))
 		i++;
-	while (ft_isdigit(str[i]))
+	if (!is_number_check(str, &i, &has_digit, &has_decimal_point))
+		return (0);
+	while (is_space(str[i]))
 		i++;
-	if (str[i] == '.')
-		i++;
-	while (ft_isdigit(str[i]))
-		i++;
-	if (is_single_word(&str[i]))
-		return (1);
-	return (0);
+	return (str[i] == '\0' && has_digit);
 }
