@@ -1,12 +1,11 @@
 NAME = fractol
 CC = cc
-CC_FLAGS = -Wall -Werror -Wextra -g #-fsanitize=address
+CC_FLAGS = -Wall -Werror -Wextra -g
 MLX_FLAGS = -lm -lXext -lX11
 SRCS_DIR = srcs/
 BONUS_SRCS_DIR = bonus_srcs/
 SRCS =			main.c \
 				draw.c \
-				mandelbrot_set.c \
 				input_processing.c \
 				key_inputs.c \
 				mouse_inputs.c \

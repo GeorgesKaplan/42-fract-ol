@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 11:42:27 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/08 13:02:03 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/08 14:15:34 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,12 +22,11 @@
 # include <stdio.h>
 
 # define WIN_X 900
-# define WIN_Y 900
+# define WIN_Y 600
 # define PRECISION 20
 # define LIMIT 4
 # define PLANE_SHIFT 0.2
 # define ZOOM_FACTOR 0.1
-# define PSYCH_FACTOR 1
 
 /* COLORS */
 # define BLACK		0x000000
@@ -44,20 +43,48 @@
 # define REGAL_BLUE	0x0066FF
 # define SCARLET	0xFF3300
 
-/* Defines a complex number such as r ∈ ℝ and i ∈ iℝ
- */
+ /**
+** @brief Defines a complex number with a real unit and imaginary unit.
+**
+** @param r ∈ ℝ
+** @param i ∈ iℝ
+**/
 typedef struct	s_complex
 {
 	double	r;
 	double	i;
 }				t_complex;
 
-/* Contains all the data necessary for the program to run.
-DISPLAY: mlx, win, img
-IMAGE: pixels_buffer, pixel_bits, line_bytes, endian, pos_x, pos_y
-FRACTAL: set, z, c
-SETTINGS: precision, x_shift, y_shift, scale, color
- */
+ /**
+** @brief Contains all the data necessary for the program to run.
+**
+** @param mlx DISPLAY: a void* identifier, used for further calls
+** to the library routines.
+** @param win DISPLAY: a void* window identifier that can be used
+** by other MiniLibX calls.
+** @param img DISPLAY: a void* identifier needed to manipulate an image.
+**
+** @param pixels_buffer IMAGE: stores pixel-relevant data.
+** @param pixel_bits IMAGE: the number of bits needed to represent a color.
+** @param line_bytes IMAGE: the number of bytes used to store
+** one line of the image in memory.
+** @param endian IMAGE: wether the pixel color in the image
+** needs to be stored in: \n
+** little (endian == 0), or big (endian == 1).
+** @param pos_x IMAGE: the picture's position on the x axis.
+** @param pos_y IMAGE: the picture's position on the y axis.
+**
+** @param set FRACTAL: the fractal's name.
+** @param z FRACTAL: the fractal's z component.
+** @param c FRACTAL: the fractal's c component.
+**
+** @param precision SETTINGS: the number of iterations to determine whether
+** a pixel is inside or outside the fractal.
+** @param x_shift SETTINGS: the position shift on the x axis.
+** @param y_shift SETTINGS: the position shift on the y axis.
+** @param scale SETTINGS: the scale at which the fractal is drawn.
+** @param color SETTINGS: the color of the fractal's exterior part.
+**/
  typedef struct s_data
 {
 	void		*mlx;
@@ -85,12 +112,8 @@ SETTINGS: precision, x_shift, y_shift, scale, color
 /*=============== DRAW ===============*/
 
 void		set_pixel_color(t_data *data, int x, int y, int color);
+void		calc_fractal(t_data *data);
 void		draw_fractal(t_data *data);
-
-/*========== MANDELBROT SET ==========*/
-
-void		calc_mandelbrot(t_data *data);
-void		draw_mandelbrot(t_data *data);
 
 /*========= INPUT PROCESSING =========*/
 
@@ -104,10 +127,10 @@ int			key_input(int keycode, t_data *data);
 void		on_escape_pressed(t_data *data);
 void		on_plus_pressed(t_data *data);
 void		on_minus_pressed(t_data *data);
-// void	on_up_pressed(t_data *data);
-// void	on_down_pressed(t_data *data);
-// void	on_right_pressed(t_data *data);
-// void	on_left_pressed(t_data *data);
+void		on_up_pressed(t_data *data);
+void		on_down_pressed(t_data *data);
+void		on_right_pressed(t_data *data);
+void		on_left_pressed(t_data *data);
 
 /*=========== MOUSE INPUTS ===========*/
 
@@ -121,8 +144,7 @@ int			free_exit(t_data *data);
 double		ft_atod(char *str);
 int			is_number(char *str);
 
-double	lerp(double unscaled, double new_min, double new_max,
-		double old_min, double old_max);
+double	lerp(double unscaled, double new_min, double new_max, double old_max);
 t_complex	add(t_complex c1, t_complex c2);
 t_complex	square(t_complex c);
 

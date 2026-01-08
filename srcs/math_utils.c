@@ -6,17 +6,15 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/08 11:07:30 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/08 12:05:11 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/08 13:41:49 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../fractol.h"
 
-double	lerp(double unscaled, double new_min, double new_max,
-		double old_min, double old_max)
+double	lerp(double unscaled, double new_min, double new_max, double old_max)
 {
-	return ((new_max - new_min) * (unscaled - old_min)
-		/ (old_max - old_min) + new_min);
+	return ((new_max - new_min) * unscaled / old_max + new_min);
 }
 
 t_complex	add(t_complex c1, t_complex c2)
