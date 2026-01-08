@@ -6,11 +6,11 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/05 14:07:46 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/08 12:42:03 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/08 21:21:27 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../fractol.h"
+#include "fractol.h"
 
 int	mouse_input(int mouse_button, int x, int y, t_data *data)
 {

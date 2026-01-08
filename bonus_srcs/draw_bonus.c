@@ -6,11 +6,11 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/07 12:44:39 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/08 18:10:16 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/08 21:37:55 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../fractol_bonus.h"
+#include "fractol_bonus.h"
 
 void	switch_colour(t_data *data, int index_shift)
 {
@@ -39,15 +39,20 @@ void	calc_fractal(t_data *data)
 {
 	int			i;
 	t_complex	z;
+	t_complex	tri;
 
 	z.r = (lerp(data->pos_x, -2, +2, WIN_X) * data->scale) + data->x_shift;
 	z.i = (lerp(data->pos_y, +2, -2, WIN_X) * data->scale) + data->y_shift;
-	if (ft_strncmp(data->set, "mandelbrot", 10) == 0)
+	if (ft_strncmp(data->set, "mandelbrot", 10) == 0
+			|| ft_strncmp(data->set, "tricorn", 7) == 0)
 		data->c = z;
 	i = 0;
 	while (i < data->precision)
 	{
-		z = add(square(z), data->c);
+		tri = z;
+		if (ft_strncmp(data->set, "tricorn", 7) == 0)
+			tri.i = -tri.i;
+		z = add(square(tri), data->c);
 		if ((z.r * z.r) + (z.i * z.i) > LIMIT)
 		{
 			data->colour = lerp(i, data->colour_shift, WHITE, data->precision);
@@ -75,3 +80,8 @@ void	draw_fractal(t_data *data)
 	}
 	mlx_put_image_to_window(data->mlx, data->win, data->img, 0, 0);
 }
+
+// void	animate_julia(t_data *data)
+// {
+
+// }

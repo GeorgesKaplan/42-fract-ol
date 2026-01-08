@@ -6,11 +6,11 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/05 13:05:35 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/08 18:57:05 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/08 20:57:18 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../fractol_bonus.h"
+#include "fractol_bonus.h"
 
 int	key_input(int keycode, t_data *data)
 {

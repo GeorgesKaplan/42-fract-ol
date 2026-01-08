@@ -4,6 +4,7 @@ CC_FLAGS = -Wall -Werror -Wextra -g -O3
 MLX_FLAGS = -lm -lXext -lX11
 SRCS_DIR = srcs/
 BONUS_SRCS_DIR = bonus_srcs/
+INCLUDES = -Iincludes -I./libft/includes -I./minilibx
 SRCS =			main.c \
 				draw.c \
 				input_processing.c \
@@ -34,17 +35,17 @@ all: subdir $(NAME)
 $(NAME): $(OBJS)
 	@echo "Creating program."
 	@cd minilibx && ./configure && cd ..
-	@$(CC) $(CC_FLAGS) $(MLX_FLAGS) $(OBJS) $(LIBFT) $(MLX) -o $(NAME)
+	@$(CC) $(CC_FLAGS) $(INCLUDES) $(MLX_FLAGS) $(OBJS) $(LIBFT) $(MLX) -o $(NAME)
 
 $(OBJS_DIR)%.o: $(SRCS_DIR)%.c
 	@echo "Compiling mandatory part .c files..."
 	@mkdir -p $(OBJS_DIR)
-	@$(CC) $(CC_FLAGS) -c $< -o $@
+	@$(CC) $(CC_FLAGS) $(INCLUDES) -c $< -o $@
 
 $(OBJS_DIR)%.o: $(BONUS_SRCS_DIR)%.c
 	@echo "Compiling bonus part .c files..."
 	@mkdir -p $(OBJS_DIR)
-	@$(CC) $(CC_FLAGS) -c $< -o $@
+	@$(CC) $(CC_FLAGS) $(INCLUDES) -c $< -o $@
 
 clean:
 	@clear
@@ -64,7 +65,7 @@ subdir:
 	@$(MAKE) -C libft
 
 bonus: subdir $(BONUS_OBJS)
-	@$(CC) $(CC_FLAGS) $(MLX_FLAGS) $(BONUS_OBJS) $(LIBFT) $(MLX) -o $(NAME)
+	@$(CC) $(CC_FLAGS) $(INCLUDES) $(MLX_FLAGS) $(BONUS_OBJS) $(LIBFT) $(MLX) -o $(NAME)
 
 rebonus: fclean bonus
 

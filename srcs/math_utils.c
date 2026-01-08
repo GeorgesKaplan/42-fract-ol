@@ -6,11 +6,11 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/08 11:07:30 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/08 13:41:49 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/08 20:58:49 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../fractol.h"
+#include "fractol.h"
 
 double	lerp(double unscaled, double new_min, double new_max, double old_max)
 {

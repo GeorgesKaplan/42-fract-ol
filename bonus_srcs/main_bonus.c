@@ -6,11 +6,11 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 11:41:36 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/08 18:25:22 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/08 20:57:29 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../fractol_bonus.h"
+#include "fractol_bonus.h"
 
 void	init_data(t_data *data)
 {

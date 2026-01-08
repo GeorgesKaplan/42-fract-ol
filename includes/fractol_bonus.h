@@ -6,18 +6,19 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 11:42:27 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/08 18:34:31 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/08 21:37:43 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef FRACTOL_BONUS_H
 # define FRACTOL_BONUS_H
 
-# include "libft/libft.h"
-# include "minilibx/mlx.h"
+# include "libft.h"
+# include "mlx.h"
 # include <math.h>
 # include <X11/X.h>
 # include <X11/keysym.h>
+# include <sys/time.h>
 
 # define WIN_X 900
 # define WIN_Y 900
