@@ -6,11 +6,26 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/07 12:44:39 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/08 18:07:06 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/08 18:10:16 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../fractol_bonus.h"
+
+void	switch_colour(t_data *data, int index_shift)
+{
+	const int	colour_count = 9;
+	int			colours[] = {
+		BLACK, AQUA, BLAZE, FUSCHIA, LIME, PINK, PURPLE, REGAL_BLUE, SCARLET
+	};
+
+	if (index_shift == 1)
+		data->colour_index = (data->colour_index + 1) % colour_count;
+	else
+		data->colour_index = (data->colour_index - 1 + colour_count) % colour_count;
+	data->colour_shift = colours[data->colour_index];
+	draw_fractal(data);
+}
 
 void	set_pixel_colour(t_data *data, int x, int y, int colour)
 {

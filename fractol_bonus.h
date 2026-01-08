@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 11:42:27 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/08 18:04:17 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/08 18:34:31 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -126,6 +126,7 @@ void		print_instructions(void);
 
 int			key_input(int keycode, t_data *data);
 void		on_escape_pressed(t_data *data);
+void		on_enter_pressed(t_data *data);
 void		on_plus_pressed(t_data *data);
 void		on_minus_pressed(t_data *data);
 void		on_up_pressed(t_data *data);
@@ -144,6 +145,7 @@ void		on_scroll_down(t_data *data);
 int			free_exit(t_data *data);
 double		ft_atod(char *str);
 int			is_number(char *str);
+void		display_instructions(t_data *data);
 
 /*============ MATH UTILS ============*/
 

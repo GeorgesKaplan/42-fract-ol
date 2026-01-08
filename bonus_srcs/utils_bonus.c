@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/06 15:21:51 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/08 16:44:45 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/08 18:44:32 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,4 +92,15 @@ int	is_number(char *str)
 	while (is_space(str[i]))
 		i++;
 	return (str[i] == '\0' && has_digit);
+}
+
+void	display_instructions(t_data *data)
+{
+	mlx_string_put(data->mlx, data->win, 10, 20, GREEN, "Welcome to fract-ol! Here are some useful commands:");
+	mlx_string_put(data->mlx, data->win, 10, 35, WHITE, "    Enter: display this message");
+	mlx_string_put(data->mlx, data->win, 10, 50, WHITE, "    Mouse wheel: zoom in/out");
+	mlx_string_put(data->mlx, data->win, 10, 65, WHITE, "    Arrow keys: move around");
+	mlx_string_put(data->mlx, data->win, 10, 80, WHITE, "    + - : increase / decrease precision");
+	mlx_string_put(data->mlx, data->win, 10, 95, WHITE, "    / * : change colours");
+	mlx_string_put(data->mlx, data->win, 10, 110, RED, "    Esc : quit program");
 }

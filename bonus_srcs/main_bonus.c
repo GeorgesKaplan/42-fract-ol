@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 11:41:36 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/08 18:06:31 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/08 18:25:22 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,6 +50,7 @@ int	main(int ac, char *av[])
 	parse_input(&data, av);
 	init_data(&data);
 	draw_fractal(&data);
+	display_instructions(&data);
 	mlx_mouse_hook(data.win, mouse_input, &data);
 	mlx_key_hook(data.win, key_input, &data);
 	mlx_hook(data.win, DestroyNotify,
