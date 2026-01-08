@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/05 15:28:29 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/07 12:52:49 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/08 10:35:04 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,6 @@ void	parse_input(t_data *data, char *av[])
 	}
 	else if (ft_strncmp(data->set, "mandelbrot", 10) == 0)
 	{
-		data->set = av[1];
 		data->c_real = 0;
 		data->c_imaginary = 0;
 	}
@@ -56,6 +55,6 @@ void	print_instructions(void)
 {
 	ft_printf("Invalid input, please use an available set like so:\n");
 	ft_printf("\t./fractol mandelbrot\n");
-	ft_printf("\t./fractol julia <real part> <imaginary part>\n");
+	ft_printf("\t./fractol julia <real factor> <imaginary factor>\n");
 	// ft_printf("\tburning_ship\n");
 }

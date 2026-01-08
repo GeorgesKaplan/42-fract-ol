@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 11:42:27 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/07 17:37:42 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/08 10:46:12 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,12 +21,12 @@
 
 # include <stdio.h>
 
-# define WIN_X 720
-# define WIN_Y 480
+# define WIN_X 900
+# define WIN_Y 900
 # define PRECISION 20
 # define PLANE_SHIFT 0.2
 # define ZOOM_FACTOR 0.1
-# define PSYCH_FACTOR 4
+# define PSYCH_FACTOR 1
 
 /* COLORS */
 # define BLACK		0x000000
@@ -66,6 +66,7 @@ typedef struct s_data
 	double	x_shift;
 	double	y_shift;
 	double	scale;
+	int		color;
 }	t_data;
 
 /*=============== DRAW ===============*/
@@ -97,9 +98,9 @@ void	on_minus_pressed(t_data *data);
 
 /*=========== MOUSE INPUTS ===========*/
 
-// int		mouse_input(int mouse_button, int x, int y, t_data *data);
-// void	on_scroll_up(t_data *data);
-// void	on_scroll_down(t_data *data);
+int		mouse_input(int mouse_button, int x, int y, t_data *data);
+void	on_scroll_up(t_data *data);
+void	on_scroll_down(t_data *data);
 
 /*============== UTILS ==============*/
 

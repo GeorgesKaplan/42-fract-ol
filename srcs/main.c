@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 11:41:36 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/07 17:38:03 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/08 10:40:25 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,24 +25,35 @@ void	print_data(t_data *data)
 	set : %s\n	c_real : %f\n	c_imaginary : %f\n	z_real : %f\n	z_imaginary:%f\n\
 	\n\
 	SETTINGS\n\
-	precision : %d\n	x_shift : %f\n	y_shift : %f\n	scale : %f\n\
+	precision : %d\n	x_shift : %f\n	y_shift : %f\n	scale : %f\n color : %d\n\
 \t}\n", data->mlx, data->win, data->img,
 		data->pixels_buffer, data->pixel_bits, data->line_bytes, data->endian,
 		data->set, data->c_real, data->c_imaginary, data->z_real, data->z_imaginary,
-		data->precision, data->x_shift, data->y_shift, data->scale);
+		data->precision, data->x_shift, data->y_shift, data->scale, data->color);
 }
 
-void	init_data(t_data *data)
+void	init_data(t_data *data) //ok -> init_mlx
 {
 	data->mlx = mlx_init();
+	if (!data->mlx)
+	{
+		free(data->mlx);
+		exit(-1);
+	}
 	data->win = mlx_new_window(data->mlx, WIN_X, WIN_Y, "Fract-ol");
+	if (!data->win)
+	{
+		free(data->win);
+		exit(-1);
+	}
 	data->img = mlx_new_image(data->mlx, WIN_X, WIN_Y);
 	data->pixels_buffer = mlx_get_data_addr(data->img, &data->pixel_bits,
 			&data->line_bytes, &data->endian);
 	data->precision = PRECISION;
 	data->x_shift = 0.0;
 	data->y_shift = 0.0;
-	data->scale = 1.0;
+	data->scale = 300.0;
+	data->color = PURPLE;
 }
 
 int	main(int ac, char *av[])
@@ -56,7 +67,7 @@ int	main(int ac, char *av[])
 
 	draw_fractal(&data);
 
-	// mlx_mouse_hook(data.win, mouse_input, &data); // FOR BONUS
+	mlx_mouse_hook(data.win, mouse_input, &data); // FOR BONUS
 	mlx_key_hook(data.win, key_input, &data);
 	mlx_hook(data.win, DestroyNotify,
 		StructureNotifyMask, free_exit, &data);

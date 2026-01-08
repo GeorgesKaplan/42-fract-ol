@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/07 12:44:39 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/07 15:14:56 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/08 10:45:22 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,10 @@ void	draw_fractal(t_data *data)
 	// if (ft_strncmp(data->set, "julia", 5) == 0)
 	// 	// print_data(data);
 	if (ft_strncmp(data->set, "mandelbrot", 10) == 0)
+	{
+		data->x_shift = -2.10;
+		data->y_shift = -1.50;
 		draw_mandelbrot(data);
+	}
 }
 
