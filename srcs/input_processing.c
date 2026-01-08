@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/05 15:28:29 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/08 10:35:04 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/08 11:49:45 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,13 +41,13 @@ void	parse_input(t_data *data, char *av[])
 	data->set = av[1];
 	if (ft_strncmp(data->set, "julia", 5) == 0)
 	{
-		data->c_real = ft_atod(av[2]);
-		data->c_imaginary = ft_atod(av[3]);
+		data->c.r = ft_atod(av[2]);
+		data->c.i = ft_atod(av[3]);
 	}
 	else if (ft_strncmp(data->set, "mandelbrot", 10) == 0)
 	{
-		data->c_real = 0;
-		data->c_imaginary = 0;
+		data->c.r = 0;
+		data->c.i = 0;
 	}
 }
 

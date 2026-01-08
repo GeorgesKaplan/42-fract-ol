@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/05 14:07:46 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/07 15:45:24 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/08 12:42:03 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,12 +25,12 @@ int	mouse_input(int mouse_button, int x, int y, t_data *data)
 
 void	on_scroll_up(t_data *data)
 {
-	data->scale *= (1.0 + ZOOM_FACTOR);
+	data->scale /= (1.0 + ZOOM_FACTOR);
 	draw_fractal(data);
 }
 
 void	on_scroll_down(t_data *data)
 {
-	data->scale /= (1.0 + ZOOM_FACTOR);
+	data->scale *= (1.0 + ZOOM_FACTOR);
 	draw_fractal(data);
 }

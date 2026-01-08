@@ -10,6 +10,7 @@ SRCS =			main.c \
 				input_processing.c \
 				key_inputs.c \
 				mouse_inputs.c \
+				math_utils.c \
 				utils.c
 BONUS_SRCS =	main_bonus.c \
 				mouse_inputs.c \
@@ -42,6 +43,7 @@ $(OBJS_DIR)%.o: $(BONUS_SRCS_DIR)%.c
 	@$(CC) $(CC_FLAGS) -c $< -o $@
 
 clean:
+	@clear
 	@echo "Removing object files."
 	@rm -f $(OBJS) $(BONUS_OBJS)
 	@$(MAKE) clean -C libft/

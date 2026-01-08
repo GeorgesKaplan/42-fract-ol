@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 11:42:27 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/08 10:46:12 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/08 13:02:03 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@
 # define WIN_X 900
 # define WIN_Y 900
 # define PRECISION 20
+# define LIMIT 4
 # define PLANE_SHIFT 0.2
 # define ZOOM_FACTOR 0.1
 # define PSYCH_FACTOR 1
@@ -43,54 +44,66 @@
 # define REGAL_BLUE	0x0066FF
 # define SCARLET	0xFF3300
 
-typedef struct s_data
+/* Defines a complex number such as r ∈ ℝ and i ∈ iℝ
+ */
+typedef struct	s_complex
 {
-	void	*mlx;
-	void	*win;
-	void	*img;
+	double	r;
+	double	i;
+}				t_complex;
 
-	char	*pixels_buffer;
-	int		pixel_bits;
-	int		line_bytes;
-	int		endian;
-	int		pos_x;
-	int		pos_y;
+/* Contains all the data necessary for the program to run.
+DISPLAY: mlx, win, img
+IMAGE: pixels_buffer, pixel_bits, line_bytes, endian, pos_x, pos_y
+FRACTAL: set, z, c
+SETTINGS: precision, x_shift, y_shift, scale, color
+ */
+ typedef struct s_data
+{
+	void		*mlx;
+	void		*win;
+	void		*img;
 
-	char	*set;
-	double	c_real;
-	double	c_imaginary;
-	double	z_real;
-	double	z_imaginary;
+	char		*pixels_buffer;
+	int			pixel_bits;
+	int			line_bytes;
+	int			endian;
+	int			pos_x;
+	int			pos_y;
 
-	int		precision;
-	double	x_shift;
-	double	y_shift;
-	double	scale;
-	int		color;
+	char		*set;
+	t_complex	z;
+	t_complex	c;
+
+	int			precision;
+	double		x_shift;
+	double		y_shift;
+	double		scale;
+	int			color;
 }	t_data;
 
 /*=============== DRAW ===============*/
 
-void	set_pixel_color(t_data *data, int x, int y, int color);
-void	draw_fractal(t_data *data);
+void		set_pixel_color(t_data *data, int x, int y, int color);
+void		draw_fractal(t_data *data);
 
 /*========== MANDELBROT SET ==========*/
 
-void	calc_mandelbrot(t_data *data);
-int		draw_mandelbrot(t_data *data);
+void		calc_mandelbrot(t_data *data);
+void		draw_mandelbrot(t_data *data);
 
 /*========= INPUT PROCESSING =========*/
 
-int		validate_input(int ac, char *av[]);
-void	parse_input(t_data *data, char *av[]);
-void	print_instructions(void);
+int			validate_input(int ac, char *av[]);
+void		parse_input(t_data *data, char *av[]);
+void		print_instructions(void);
 
 /*============ KEY INPUTS ============*/
 
-int		key_input(int keycode, t_data *data);
-void	on_escape_pressed(t_data *data);
-void	on_plus_pressed(t_data *data);
-void	on_minus_pressed(t_data *data);
+int			key_input(int keycode, t_data *data);
+void		on_escape_pressed(t_data *data);
+void		on_plus_pressed(t_data *data);
+void		on_minus_pressed(t_data *data);
 // void	on_up_pressed(t_data *data);
 // void	on_down_pressed(t_data *data);
 // void	on_right_pressed(t_data *data);
@@ -98,15 +111,20 @@ void	on_minus_pressed(t_data *data);
 
 /*=========== MOUSE INPUTS ===========*/
 
-int		mouse_input(int mouse_button, int x, int y, t_data *data);
-void	on_scroll_up(t_data *data);
-void	on_scroll_down(t_data *data);
+int			mouse_input(int mouse_button, int x, int y, t_data *data);
+void		on_scroll_up(t_data *data);
+void		on_scroll_down(t_data *data);
 
 /*============== UTILS ==============*/
 
-int		free_exit(t_data *data);
-double	ft_atod(char *str);
-int		is_number(char *str);
+int			free_exit(t_data *data);
+double		ft_atod(char *str);
+int			is_number(char *str);
+
+double	lerp(double unscaled, double new_min, double new_max,
+		double old_min, double old_max);
+t_complex	add(t_complex c1, t_complex c2);
+t_complex	square(t_complex c);
 
 /*=========== ### ===========*/
 
