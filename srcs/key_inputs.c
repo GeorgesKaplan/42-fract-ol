@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/05 13:05:35 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/08 16:52:58 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/08 17:13:28 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,26 +16,10 @@ int	key_input(int keycode, t_data *data)
 {
 	if (keycode == XK_Escape || keycode == XK_F8)
 		on_escape_pressed(data);
-	else if (keycode == XK_equal || keycode == XK_KP_Add)
-		on_plus_pressed(data);
-	else if (keycode == XK_minus || keycode == XK_KP_Subtract)
-		on_minus_pressed(data);
 	return (keycode);
 }
 
 void	on_escape_pressed(t_data *data)
 {
 	mlx_loop_end(data->mlx);
-}
-
-void	on_plus_pressed(t_data *data)
-{
-	data->precision += 1;
-	draw_fractal(data);
-}
-
-void	on_minus_pressed(t_data *data)
-{
-	data->precision -= 1;
-	draw_fractal(data);
 }
