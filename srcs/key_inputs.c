@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/05 13:05:35 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/08 16:36:57 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/08 16:52:58 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,14 +20,6 @@ int	key_input(int keycode, t_data *data)
 		on_plus_pressed(data);
 	else if (keycode == XK_minus || keycode == XK_KP_Subtract)
 		on_minus_pressed(data);
-	else if (keycode == XK_Up || keycode == XK_KP_Up)
-		on_up_pressed(data);
-	else if (keycode == XK_Down || keycode == XK_KP_Down)
-		on_down_pressed(data);
-	else if (keycode == XK_Right || keycode == XK_KP_Right)
-		on_right_pressed(data);
-	else if (keycode == XK_Left || keycode == XK_KP_Left)
-		on_left_pressed(data);
 	return (keycode);
 }
 

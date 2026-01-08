@@ -6,13 +6,13 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 11:41:36 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/08 16:47:15 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/08 16:51:22 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../fractol_bonus.h"
 
-void	init_data(t_data *data) //ok -> init_mlx
+void	init_data(t_data *data)
 {
 	data->mlx = mlx_init();
 	if (!data->mlx)

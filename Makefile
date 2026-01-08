@@ -15,7 +15,7 @@ BONUS_SRCS =	main_bonus.c \
 				draw_bonus.c \
 				input_processing_bonus.c \
 				key_inputs_bonus.c \
-				more_key_inputs_bonus.c
+				more_key_inputs_bonus.c \
 				mouse_inputs_bonus.c \
 				math_utils_bonus.c \
 				utils_bonus.c
