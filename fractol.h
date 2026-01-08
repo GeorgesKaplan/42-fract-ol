@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 11:42:27 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/08 14:15:34 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/08 16:25:54 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,11 +19,9 @@
 # include <X11/X.h>
 # include <X11/keysym.h>
 
-# include <stdio.h>
-
 # define WIN_X 900
-# define WIN_Y 600
-# define PRECISION 20
+# define WIN_Y 900
+# define PRECISION 17
 # define LIMIT 4
 # define PLANE_SHIFT 0.2
 # define ZOOM_FACTOR 0.1
@@ -144,12 +142,10 @@ int			free_exit(t_data *data);
 double		ft_atod(char *str);
 int			is_number(char *str);
 
+/*============ MATH UTILS ============*/
+
 double	lerp(double unscaled, double new_min, double new_max, double old_max);
 t_complex	add(t_complex c1, t_complex c2);
 t_complex	square(t_complex c);
-
-/*=========== ### ===========*/
-
-void	print_data(t_data *data);
 
 #endif

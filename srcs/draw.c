@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/07 12:44:39 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/08 13:43:57 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/08 16:25:12 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ void	calc_fractal(t_data *data)
 
 		if ((z.r * z.r) + (z.i * z.i) > LIMIT)
 		{
-			// data->color = lerp(i, BLACK, WHITE, data->precision);
+			data->color = lerp(i, BLACK, WHITE, data->precision);
 			set_pixel_color(data, data->pos_x, data->pos_y, data->color);
 			return ;
 		}

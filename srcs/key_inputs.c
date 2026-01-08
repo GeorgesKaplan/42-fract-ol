@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/05 13:05:35 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/08 13:48:42 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/08 16:13:40 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,8 +28,6 @@ int	key_input(int keycode, t_data *data)
 		on_right_pressed(data);
 	else if (keycode == XK_Left || keycode == XK_KP_Left)
 		on_left_pressed(data);
-	else if (keycode == XK_p)
-		print_data(data);
 	return (keycode);
 }
 

@@ -1,6 +1,6 @@
 NAME = fractol
 CC = cc
-CC_FLAGS = -Wall -Werror -Wextra -g
+CC_FLAGS = -Wall -Werror -Wextra -g -O3
 MLX_FLAGS = -lm -lXext -lX11
 SRCS_DIR = srcs/
 BONUS_SRCS_DIR = bonus_srcs/
@@ -12,7 +12,7 @@ SRCS =			main.c \
 				math_utils.c \
 				utils.c
 BONUS_SRCS =	main_bonus.c \
-				mouse_inputs.c \
+				mouse_inputs_bonus.c \
 				more_key_inputs_bonus.c
 SRCS := $(addprefix $(SRCS_DIR), $(SRCS))
 BONUS_SRCS := $(addprefix $(BONUS_SRCS_DIR), $(BONUS_SRCS))
