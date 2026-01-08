@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 11:42:27 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/08 16:43:42 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/08 18:04:17 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@
 # define PLANE_SHIFT 0.2
 # define ZOOM_FACTOR 0.1
 
-/* COLORS */
+/* COLOURS */
 # define BLACK		0x000000
 # define WHITE		0xFFFFFF
 # define RED		0xFF0000
@@ -63,10 +63,10 @@ typedef struct s_complex
 ** @param img DISPLAY: a void* identifier needed to manipulate an image.
 **
 ** @param pixels_buffer IMAGE: stores pixel-relevant data.
-** @param pixel_bits IMAGE: the number of bits needed to represent a color.
+** @param pixel_bits IMAGE: the number of bits needed to represent a colour.
 ** @param line_bytes IMAGE: the number of bytes used to store
 ** one line of the image in memory.
-** @param endian IMAGE: wether the pixel color in the image
+** @param endian IMAGE: wether the pixel colour in the image
 ** needs to be stored in: \n
 ** little (endian == 0), or big (endian == 1).
 ** @param pos_x IMAGE: the picture's position on the x axis.
@@ -81,7 +81,7 @@ typedef struct s_complex
 ** @param x_shift SETTINGS: the position shift on the x axis.
 ** @param y_shift SETTINGS: the position shift on the y axis.
 ** @param scale SETTINGS: the scale at which the fractal is drawn.
-** @param color SETTINGS: the color of the fractal's exterior part.
+** @param colour SETTINGS: the colour of the fractal's exterior part.
 **/
 typedef struct s_data
 {
@@ -104,12 +104,15 @@ typedef struct s_data
 	double		x_shift;
 	double		y_shift;
 	double		scale;
-	int			color;
+	int			colour;
+	int			colour_index;
+	int			colour_shift;
 }	t_data;
 
 /*=============== DRAW ===============*/
 
-void		set_pixel_color(t_data *data, int x, int y, int color);
+void		switch_colour(t_data *data, int index_shift);
+void		set_pixel_colour(t_data *data, int x, int y, int colour);
 void		calc_fractal(t_data *data);
 void		draw_fractal(t_data *data);
 

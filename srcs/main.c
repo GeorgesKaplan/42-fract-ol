@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 11:41:36 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/08 16:58:07 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/08 18:04:44 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ void	init_data(t_data *data)
 	data->x_shift = 0.0;
 	data->y_shift = 0.0;
 	data->scale = 1.0;
-	data->color = BLACK;
+	data->colour = BLACK;
 }
 
 int	main(int ac, char *av[])

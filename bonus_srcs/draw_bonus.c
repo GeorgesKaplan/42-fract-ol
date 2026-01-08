@@ -6,18 +6,18 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/07 12:44:39 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/08 16:45:47 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/08 18:07:06 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../fractol_bonus.h"
 
-void	set_pixel_color(t_data *data, int x, int y, int color)
+void	set_pixel_colour(t_data *data, int x, int y, int colour)
 {
 	int	offset;
 
 	offset = (x * (data->pixel_bits / 8)) + (y * data->line_bytes);
-	*(unsigned int *)(data->pixels_buffer + offset) = color;
+	*(unsigned int *)(data->pixels_buffer + offset) = colour;
 }
 
 void	calc_fractal(t_data *data)
@@ -35,13 +35,13 @@ void	calc_fractal(t_data *data)
 		z = add(square(z), data->c);
 		if ((z.r * z.r) + (z.i * z.i) > LIMIT)
 		{
-			data->color = lerp(i, BLACK, WHITE, data->precision);
-			set_pixel_color(data, data->pos_x, data->pos_y, data->color);
+			data->colour = lerp(i, data->colour_shift, WHITE, data->precision);
+			set_pixel_colour(data, data->pos_x, data->pos_y, data->colour);
 			return ;
 		}
 		i++;
 	}
-	set_pixel_color(data, data->pos_x, data->pos_y, WHITE);
+	set_pixel_colour(data, data->pos_x, data->pos_y, WHITE);
 }
 
 void	draw_fractal(t_data *data)

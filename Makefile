@@ -64,8 +64,8 @@ subdir:
 	@$(MAKE) -C libft
 
 bonus: subdir $(BONUS_OBJS)
-	@$(CC) $(CC_FLAGS) $(BONUS_OBJS) $(LIBFT) -o $(NAME)
+	@$(CC) $(CC_FLAGS) $(MLX_FLAGS) $(BONUS_OBJS) $(LIBFT) $(MLX) -o $(NAME)
 
-re_bonus: fclean bonus
+rebonus: fclean bonus
 
-.PHONY: all clean fclean re subdir bonus re_bonus
+.PHONY: all clean fclean re subdir bonus rebonus

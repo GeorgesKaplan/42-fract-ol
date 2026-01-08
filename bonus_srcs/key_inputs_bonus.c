@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/05 13:05:35 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/08 16:47:06 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/08 18:07:36 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,10 @@ int	key_input(int keycode, t_data *data)
 		on_right_pressed(data);
 	else if (keycode == XK_Left || keycode == XK_KP_Left)
 		on_left_pressed(data);
+	else if (keycode == XK_KP_Multiply)
+		switch_colour(data, 1);
+	else if (keycode == XK_KP_Divide)
+		switch_colour(data, -1);
 	return (keycode);
 }
 
@@ -45,5 +49,20 @@ void	on_plus_pressed(t_data *data)
 void	on_minus_pressed(t_data *data)
 {
 	data->precision -= 1;
+	draw_fractal(data);
+}
+
+void	switch_colour(t_data *data, int index_shift)
+{
+	const int	colour_count = 9;
+	int			colours[] = {
+		BLACK, AQUA, BLAZE, FUSCHIA, LIME, PINK, PURPLE, REGAL_BLUE, SCARLET
+	};
+
+	if (index_shift == 1)
+		data->colour_index = (data->colour_index + 1) % colour_count;
+	else
+		data->colour_index = (data->colour_index - 1 + colour_count) % colour_count;
+	data->colour_shift = colours[data->colour_index];
 	draw_fractal(data);
 }
