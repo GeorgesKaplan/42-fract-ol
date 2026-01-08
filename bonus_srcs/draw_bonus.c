@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/07 12:44:39 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/08 21:37:55 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/08 23:21:25 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,7 +81,24 @@ void	draw_fractal(t_data *data)
 	mlx_put_image_to_window(data->mlx, data->win, data->img, 0, 0);
 }
 
-// void	animate_julia(t_data *data)
-// {
+int	animate_julia(t_data *data)
+{
+	static struct timeval	start;
+	struct timeval			now;
+	long int				elapsed;
 
-// }
+	if (start.tv_sec == 0)
+		gettimeofday(&start, NULL);
+
+	gettimeofday(&now, NULL);
+	elapsed = (now.tv_sec - start.tv_sec) +
+		(now.tv_usec - start.tv_usec) / 1e6;
+
+	if (ft_strncmp(data->set, "julia", 5) == 0 && data->is_animating)
+	{
+		data->c.r = 0.7885 * cos(elapsed);
+		data->c.i = 0.7885 * sin(elapsed);
+		draw_fractal(data);
+	}
+	return (0);
+}

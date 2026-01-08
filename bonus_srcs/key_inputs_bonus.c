@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/05 13:05:35 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/08 20:57:18 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/08 21:52:05 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,8 @@ int	key_input(int keycode, t_data *data)
 		switch_colour(data, 1);
 	else if (keycode == XK_KP_Divide || keycode == XK_slash)
 		switch_colour(data, -1);
+	else if (keycode == XK_space)
+		on_space_pressed(data);
 	return (keycode);
 }
 

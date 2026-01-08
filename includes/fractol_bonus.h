@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 11:42:27 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/08 21:37:43 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/08 23:05:42 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,8 +20,8 @@
 # include <X11/keysym.h>
 # include <sys/time.h>
 
-# define WIN_X 900
-# define WIN_Y 900
+# define WIN_X 1920
+# define WIN_Y 1080
 # define PRECISION 17
 # define LIMIT 4
 # define PLANE_SHIFT 0.2
@@ -108,6 +108,7 @@ typedef struct s_data
 	int			colour;
 	int			colour_index;
 	int			colour_shift;
+	int			is_animating;
 }	t_data;
 
 /*=============== DRAW ===============*/
@@ -116,6 +117,7 @@ void		switch_colour(t_data *data, int index_shift);
 void		set_pixel_colour(t_data *data, int x, int y, int colour);
 void		calc_fractal(t_data *data);
 void		draw_fractal(t_data *data);
+int			animate_julia(t_data *data);
 
 /*========= INPUT PROCESSING =========*/
 
@@ -134,6 +136,7 @@ void		on_up_pressed(t_data *data);
 void		on_down_pressed(t_data *data);
 void		on_right_pressed(t_data *data);
 void		on_left_pressed(t_data *data);
+void		on_space_pressed(t_data *data);
 
 /*=========== MOUSE INPUTS ===========*/
 

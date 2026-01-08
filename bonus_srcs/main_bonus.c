@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 11:41:36 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/08 20:57:29 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/08 23:18:59 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,7 @@ void	init_data(t_data *data)
 	data->colour = BLACK;
 	data->colour_index = 0;
 	data->colour_shift = BLACK;
+	data->is_animating = 0;
 }
 
 int	main(int ac, char *av[])
@@ -55,6 +56,7 @@ int	main(int ac, char *av[])
 	mlx_key_hook(data.win, key_input, &data);
 	mlx_hook(data.win, DestroyNotify,
 		StructureNotifyMask, free_exit, &data);
+	mlx_loop_hook(data.mlx, animate_julia, &data);
 	mlx_loop(data.mlx);
 	free_exit(&data);
 }
