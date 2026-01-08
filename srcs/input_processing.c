@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/05 15:28:29 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/08 11:49:45 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/08 16:36:14 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,5 +56,4 @@ void	print_instructions(void)
 	ft_printf("Invalid input, please use an available set like so:\n");
 	ft_printf("\t./fractol mandelbrot\n");
 	ft_printf("\t./fractol julia <real factor> <imaginary factor>\n");
-	// ft_printf("\tburning_ship\n");
 }

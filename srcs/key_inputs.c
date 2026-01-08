@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/05 13:05:35 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/08 16:13:40 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/08 16:36:57 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,29 +45,5 @@ void	on_plus_pressed(t_data *data)
 void	on_minus_pressed(t_data *data)
 {
 	data->precision -= 1;
-	draw_fractal(data);
-}
-
-void	on_up_pressed(t_data *data)
-{
-	data->y_shift += (PLANE_SHIFT * data->scale);
-	draw_fractal(data);
-}
-
-void	on_down_pressed(t_data *data)
-{
-	data->y_shift -= (PLANE_SHIFT * data->scale);
-	draw_fractal(data);
-}
-
-void	on_right_pressed(t_data *data)
-{
-	data->x_shift += (PLANE_SHIFT * data->scale);
-	draw_fractal(data);
-}
-
-void	on_left_pressed(t_data *data)
-{
-	data->x_shift -= (PLANE_SHIFT * data->scale);
 	draw_fractal(data);
 }

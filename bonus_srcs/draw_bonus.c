@@ -1,0 +1,62 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   draw_bonus.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/01/07 12:44:39 by dnantet           #+#    #+#             */
+/*   Updated: 2026/01/08 16:45:47 by dnantet          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../fractol_bonus.h"
+
+void	set_pixel_color(t_data *data, int x, int y, int color)
+{
+	int	offset;
+
+	offset = (x * (data->pixel_bits / 8)) + (y * data->line_bytes);
+	*(unsigned int *)(data->pixels_buffer + offset) = color;
+}
+
+void	calc_fractal(t_data *data)
+{
+	int			i;
+	t_complex	z;
+
+	z.r = (lerp(data->pos_x, -2, +2, WIN_X) * data->scale) + data->x_shift;
+	z.i = (lerp(data->pos_y, +2, -2, WIN_X) * data->scale) + data->y_shift;
+	if (ft_strncmp(data->set, "mandelbrot", 10) == 0)
+		data->c = z;
+	i = 0;
+	while (i < data->precision)
+	{
+		z = add(square(z), data->c);
+		if ((z.r * z.r) + (z.i * z.i) > LIMIT)
+		{
+			data->color = lerp(i, BLACK, WHITE, data->precision);
+			set_pixel_color(data, data->pos_x, data->pos_y, data->color);
+			return ;
+		}
+		i++;
+	}
+	set_pixel_color(data, data->pos_x, data->pos_y, WHITE);
+}
+
+void	draw_fractal(t_data *data)
+{
+	data->pos_x = 0;
+	data->pos_y = 0;
+	while (data->pos_x < WIN_X)
+	{
+		while (data->pos_y < WIN_Y)
+		{
+			calc_fractal(data);
+			data->pos_y++;
+		}
+		data->pos_x++;
+		data->pos_y = 0;
+	}
+	mlx_put_image_to_window(data->mlx, data->win, data->img, 0, 0);
+}

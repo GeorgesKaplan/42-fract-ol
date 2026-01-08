@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/07 12:44:39 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/08 16:25:12 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/08 16:39:21 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,12 +29,10 @@ void	calc_fractal(t_data *data)
 	z.i = (lerp(data->pos_y, +2, -2, WIN_X) * data->scale) + data->y_shift;
 	if (ft_strncmp(data->set, "mandelbrot", 10) == 0)
 		data->c = z;
-
 	i = 0;
 	while (i < data->precision)
 	{
 		z = add(square(z), data->c);
-
 		if ((z.r * z.r) + (z.i * z.i) > LIMIT)
 		{
 			data->color = lerp(i, BLACK, WHITE, data->precision);

@@ -6,13 +6,13 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 11:41:36 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/08 16:11:24 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/08 16:40:46 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../fractol.h"
 
-void	init_data(t_data *data) //ok -> init_mlx
+void	init_data(t_data *data)
 {
 	data->mlx = mlx_init();
 	if (!data->mlx)
@@ -47,9 +47,7 @@ int	main(int ac, char *av[])
 		return (-1);
 	parse_input(&data, av);
 	init_data(&data);
-
 	draw_fractal(&data);
-
 	mlx_mouse_hook(data.win, mouse_input, &data);
 	mlx_key_hook(data.win, key_input, &data);
 	mlx_hook(data.win, DestroyNotify,

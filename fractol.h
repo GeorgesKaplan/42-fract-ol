@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 11:42:27 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/08 16:25:54 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/08 16:43:04 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,6 @@
 # define WIN_Y 900
 # define PRECISION 17
 # define LIMIT 4
-# define PLANE_SHIFT 0.2
 # define ZOOM_FACTOR 0.1
 
 /* COLORS */
@@ -41,19 +40,19 @@
 # define REGAL_BLUE	0x0066FF
 # define SCARLET	0xFF3300
 
- /**
+/**
 ** @brief Defines a complex number with a real unit and imaginary unit.
 **
 ** @param r ∈ ℝ
 ** @param i ∈ iℝ
 **/
-typedef struct	s_complex
+typedef struct s_complex
 {
 	double	r;
 	double	i;
-}				t_complex;
+}	t_complex;
 
- /**
+/**
 ** @brief Contains all the data necessary for the program to run.
 **
 ** @param mlx DISPLAY: a void* identifier, used for further calls
@@ -83,7 +82,7 @@ typedef struct	s_complex
 ** @param scale SETTINGS: the scale at which the fractal is drawn.
 ** @param color SETTINGS: the color of the fractal's exterior part.
 **/
- typedef struct s_data
+typedef struct s_data
 {
 	void		*mlx;
 	void		*win;
@@ -125,10 +124,6 @@ int			key_input(int keycode, t_data *data);
 void		on_escape_pressed(t_data *data);
 void		on_plus_pressed(t_data *data);
 void		on_minus_pressed(t_data *data);
-void		on_up_pressed(t_data *data);
-void		on_down_pressed(t_data *data);
-void		on_right_pressed(t_data *data);
-void		on_left_pressed(t_data *data);
 
 /*=========== MOUSE INPUTS ===========*/
 
@@ -144,7 +139,8 @@ int			is_number(char *str);
 
 /*============ MATH UTILS ============*/
 
-double	lerp(double unscaled, double new_min, double new_max, double old_max);
+double		lerp(double unscaled, double new_min,
+				double new_max, double old_max);
 t_complex	add(t_complex c1, t_complex c2);
 t_complex	square(t_complex c);
 

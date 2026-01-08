@@ -12,8 +12,13 @@ SRCS =			main.c \
 				math_utils.c \
 				utils.c
 BONUS_SRCS =	main_bonus.c \
-				mouse_inputs_bonus.c \
+				draw_bonus.c \
+				input_processing_bonus.c \
+				key_inputs_bonus.c \
 				more_key_inputs_bonus.c
+				mouse_inputs_bonus.c \
+				math_utils_bonus.c \
+				utils_bonus.c
 SRCS := $(addprefix $(SRCS_DIR), $(SRCS))
 BONUS_SRCS := $(addprefix $(BONUS_SRCS_DIR), $(BONUS_SRCS))
 OBJS_DIR = objs/
