@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/07 12:44:39 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/09 10:53:29 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/09 12:33:51 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,22 +39,21 @@ void	set_pixel_colour(t_data *data, int x, int y, int colour)
 void	calc_fractal(t_data *data)
 {
 	int			i;
-	t_complex	z;
 	t_complex	tri;
 
-	z.r = (lerp(data->pos_x, -2, +2, WIN_X) * data->scale) + data->x_shift;
-	z.i = (lerp(data->pos_y, +2, -2, WIN_X) * data->scale) + data->y_shift;
+	data->z.r = (lerp(data->pos_x, -2, +2, WIN_X) * data->scale) + data->x_shift;
+	data->z.i = (lerp(data->pos_y, +2, -2, WIN_X) * data->scale) + data->y_shift;
 	if (ft_strncmp(data->set, "mandelbrot", 10) == 0
 		|| ft_strncmp(data->set, "tricorn", 7) == 0)
-		data->c = z;
+		data->c = data->z;
 	i = 0;
 	while (i < data->precision)
 	{
-		tri = z;
+		tri = data->z;
 		if (ft_strncmp(data->set, "tricorn", 7) == 0)
 			tri.i = -tri.i;
-		z = add(square(tri), data->c);
-		if ((z.r * z.r) + (z.i * z.i) > LIMIT)
+		data->z = add(square(tri), data->c);
+		if ((data->z.r * data->z.r) + (data->z.i * data->z.i) > LIMIT)
 		{
 			data->colour = lerp(i, data->colour_shift, WHITE, data->precision);
 			set_pixel_colour(data, data->pos_x, data->pos_y, data->colour);
@@ -86,17 +85,17 @@ int	animate_julia(t_data *data)
 {
 	static struct timeval	start;
 	struct timeval			now;
-	long int				elapsed;
+	long int				delta;
 
 	if (start.tv_sec == 0)
 		gettimeofday(&start, NULL);
 	gettimeofday(&now, NULL);
-	elapsed = (now.tv_sec - start.tv_sec)
+	delta = (now.tv_sec - start.tv_sec)
 		+ (now.tv_usec - start.tv_usec) / 1e6;
 	if (ft_strncmp(data->set, "julia", 5) == 0 && data->is_animating)
 	{
-		data->c.r = data->input.r * cos(elapsed);
-		data->c.i = data->input.i * sin(elapsed);
+		data->c.r = data->input.r * cos(delta);
+		data->c.i = data->input.i * sin(delta);
 		draw_fractal(data);
 	}
 	return (0);

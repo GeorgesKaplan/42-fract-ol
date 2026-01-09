@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 11:42:27 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/09 11:34:01 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/09 12:29:42 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,6 +83,14 @@ typedef struct s_complex
 ** @param y_shift SETTINGS: the position shift on the y axis.
 ** @param scale SETTINGS: the scale at which the fractal is drawn.
 ** @param colour SETTINGS: the colour of the fractal's exterior part.
+** @param colour_index SETTINGS: the last index of the ```colours``` array
+** in ```switch_colour()```.
+** @param colour_shift SETTINGS: the colour for the fractal's exterior.
+** @param is_animating SETTINGS: a boolean switch for the Julia set animation.
+**
+** @param is_dragging CONTROLS: a boolean switch for dragging the picture.
+** @param last_x CONTROLS: the screen x position of the last left click.
+** @param last_y CONTROLS: the screen y position of the last left click.
 **/
 typedef struct s_data
 {
@@ -110,6 +118,10 @@ typedef struct s_data
 	int			colour_index;
 	int			colour_shift;
 	int			is_animating;
+
+	int			is_dragging;
+	int			last_x;
+	int			last_y;
 }	t_data;
 
 /*=============== DRAW ===============*/
@@ -142,8 +154,9 @@ void		on_space_pressed(t_data *data);
 /*=========== MOUSE INPUTS ===========*/
 
 int			mouse_input(int mouse_button, int x, int y, t_data *data);
-void		on_scroll_up(t_data *data);
-void		on_scroll_down(t_data *data);
+int			mouse_press(int button, int x, int y, t_data *d);
+int			mouse_release(int button, int x, int y, t_data *d);
+int			mouse_move(int x, int y, t_data *d);
 
 /*============ BETTER ZOOM ============*/
 
