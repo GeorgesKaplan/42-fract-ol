@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/07 12:44:39 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/08 23:21:25 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/09 10:53:29 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,14 +15,15 @@
 void	switch_colour(t_data *data, int index_shift)
 {
 	const int	colour_count = 9;
-	int			colours[] = {
+	const int	colours[] = {
 		BLACK, AQUA, BLAZE, FUSCHIA, LIME, PINK, PURPLE, REGAL_BLUE, SCARLET
 	};
 
 	if (index_shift == 1)
 		data->colour_index = (data->colour_index + 1) % colour_count;
 	else
-		data->colour_index = (data->colour_index - 1 + colour_count) % colour_count;
+		data->colour_index = (data->colour_index - 1 + colour_count)
+			% colour_count;
 	data->colour_shift = colours[data->colour_index];
 	draw_fractal(data);
 }
@@ -44,7 +45,7 @@ void	calc_fractal(t_data *data)
 	z.r = (lerp(data->pos_x, -2, +2, WIN_X) * data->scale) + data->x_shift;
 	z.i = (lerp(data->pos_y, +2, -2, WIN_X) * data->scale) + data->y_shift;
 	if (ft_strncmp(data->set, "mandelbrot", 10) == 0
-			|| ft_strncmp(data->set, "tricorn", 7) == 0)
+		|| ft_strncmp(data->set, "tricorn", 7) == 0)
 		data->c = z;
 	i = 0;
 	while (i < data->precision)
@@ -89,15 +90,13 @@ int	animate_julia(t_data *data)
 
 	if (start.tv_sec == 0)
 		gettimeofday(&start, NULL);
-
 	gettimeofday(&now, NULL);
-	elapsed = (now.tv_sec - start.tv_sec) +
-		(now.tv_usec - start.tv_usec) / 1e6;
-
+	elapsed = (now.tv_sec - start.tv_sec)
+		+ (now.tv_usec - start.tv_usec) / 1e6;
 	if (ft_strncmp(data->set, "julia", 5) == 0 && data->is_animating)
 	{
-		data->c.r = 0.7885 * cos(elapsed);
-		data->c.i = 0.7885 * sin(elapsed);
+		data->c.r = data->input.r * cos(elapsed);
+		data->c.i = data->input.i * sin(elapsed);
 		draw_fractal(data);
 	}
 	return (0);

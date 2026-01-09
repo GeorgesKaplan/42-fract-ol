@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 11:42:27 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/08 23:05:42 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/09 10:36:22 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,6 +100,7 @@ typedef struct s_data
 	char		*set;
 	t_complex	z;
 	t_complex	c;
+	t_complex	input;
 
 	int			precision;
 	double		x_shift;

@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 11:41:36 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/08 23:18:59 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/09 10:47:28 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,14 +20,13 @@ void	init_data(t_data *data)
 	data->win = mlx_new_window(data->mlx, WIN_X, WIN_Y, "Fract-ol");
 	if (!data->win)
 	{
-		free(data->mlx);
+		free_exit(data);
 		exit(-1);
 	}
 	data->img = mlx_new_image(data->mlx, WIN_X, WIN_Y);
 	if (!data->img)
 	{
-		free(data->win);
-		free(data->mlx);
+		free_exit(data);
 		exit(-1);
 	}
 	data->pixels_buffer = mlx_get_data_addr(data->img, &data->pixel_bits,

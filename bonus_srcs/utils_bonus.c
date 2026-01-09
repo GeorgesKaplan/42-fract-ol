@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/06 15:21:51 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/08 20:57:49 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/09 10:51:16 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,11 +14,16 @@
 
 int	free_exit(t_data *data)
 {
-	mlx_destroy_image(data->mlx, data->img);
-	mlx_destroy_window(data->mlx, data->win);
-	mlx_destroy_display(data->mlx);
-	free(data->mlx);
-	data = NULL;
+	if (data->img)
+		mlx_destroy_image(data->mlx, data->img);
+	if (data->win)
+		mlx_destroy_window(data->mlx, data->win);
+	if (data->mlx)
+	{
+		mlx_destroy_display(data->mlx);
+		free(data->mlx);
+		data = NULL;
+	}
 	return (1);
 }
 
@@ -96,11 +101,20 @@ int	is_number(char *str)
 
 void	display_instructions(t_data *data)
 {
-	mlx_string_put(data->mlx, data->win, 10, 20, GREEN, "Welcome to fract-ol! Here are some useful commands:");
-	mlx_string_put(data->mlx, data->win, 10, 35, WHITE, "    Enter: display this message");
-	mlx_string_put(data->mlx, data->win, 10, 50, WHITE, "    Mouse wheel: zoom in/out");
-	mlx_string_put(data->mlx, data->win, 10, 65, WHITE, "    Arrow keys: move around");
-	mlx_string_put(data->mlx, data->win, 10, 80, WHITE, "    + - : increase / decrease precision");
-	mlx_string_put(data->mlx, data->win, 10, 95, WHITE, "    / * : change colours");
-	mlx_string_put(data->mlx, data->win, 10, 110, RED, "    Esc : quit program");
+	mlx_string_put(data->mlx, data->win, 10, 20, GREEN,
+		"Welcome to fract-ol! Here are some useful commands:");
+	mlx_string_put(data->mlx, data->win, 10, 35, WHITE,
+		"    Enter: display this message");
+	mlx_string_put(data->mlx, data->win, 10, 50, WHITE,
+		"    Mouse wheel: zoom in/out");
+	mlx_string_put(data->mlx, data->win, 10, 65, WHITE,
+		"    Arrow keys: move around");
+	mlx_string_put(data->mlx, data->win, 10, 80, WHITE,
+		"    + - : increase / decrease precision");
+	mlx_string_put(data->mlx, data->win, 10, 95, WHITE,
+		"    / * : change colours");
+	mlx_string_put(data->mlx, data->win, 10, 110, WHITE,
+		"    Space : animate Julia set");
+	mlx_string_put(data->mlx, data->win, 10, 125, RED,
+		"    Esc : quit program");
 }
