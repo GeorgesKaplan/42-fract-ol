@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/07 12:44:39 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/09 12:33:51 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/09 12:52:03 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,13 +41,15 @@ void	calc_fractal(t_data *data)
 	int			i;
 	t_complex	tri;
 
-	data->z.r = (lerp(data->pos_x, -2, +2, WIN_X) * data->scale) + data->x_shift;
-	data->z.i = (lerp(data->pos_y, +2, -2, WIN_X) * data->scale) + data->y_shift;
+	data->z.r = (lerp(data->pos_x, -2, +2, WIN_X) * data->scale)
+		+ data->x_shift;
+	data->z.i = (lerp(data->pos_y, +2, -2, WIN_X) * data->scale)
+		+ data->y_shift;
 	if (ft_strncmp(data->set, "mandelbrot", 10) == 0
 		|| ft_strncmp(data->set, "tricorn", 7) == 0)
 		data->c = data->z;
 	i = 0;
-	while (i < data->precision)
+	while (i++ < data->precision)
 	{
 		tri = data->z;
 		if (ft_strncmp(data->set, "tricorn", 7) == 0)
@@ -59,7 +61,6 @@ void	calc_fractal(t_data *data)
 			set_pixel_colour(data, data->pos_x, data->pos_y, data->colour);
 			return ;
 		}
-		i++;
 	}
 	set_pixel_colour(data, data->pos_x, data->pos_y, WHITE);
 }

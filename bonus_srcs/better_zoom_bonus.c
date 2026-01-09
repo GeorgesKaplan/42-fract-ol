@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/09 11:16:41 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/09 11:36:13 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/09 12:50:17 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,10 +24,10 @@ double	y_to_i(t_data *data, int y)
 
 void	local_zoom(t_data *data, int x, int y, double zoom_factor)
 {
-	double old_r;
-	double old_i;
-	double new_r;
-	double new_i;
+	double	old_r;
+	double	old_i;
+	double	new_r;
+	double	new_i;
 
 	old_r = x_to_r(data, x);
 	old_i = y_to_i(data, y);

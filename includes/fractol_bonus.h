@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 11:42:27 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/09 12:29:42 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/09 12:44:44 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -160,7 +160,7 @@ int			mouse_move(int x, int y, t_data *d);
 
 /*============ BETTER ZOOM ============*/
 
-void	local_zoom(t_data *data, int x, int y, double zoom_factor);
+void		local_zoom(t_data *data, int x, int y, double zoom_factor);
 
 /*=============== UTILS ===============*/
 
