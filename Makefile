@@ -18,6 +18,7 @@ BONUS_SRCS =	main_bonus.c \
 				key_inputs_bonus.c \
 				more_key_inputs_bonus.c \
 				mouse_inputs_bonus.c \
+				better_zoom_bonus.c \
 				math_utils_bonus.c \
 				utils_bonus.c
 SRCS := $(addprefix $(SRCS_DIR), $(SRCS))

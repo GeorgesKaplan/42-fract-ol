@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 11:42:27 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/09 10:36:22 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/09 11:34:01 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,8 +20,8 @@
 # include <X11/keysym.h>
 # include <sys/time.h>
 
-# define WIN_X 1920
-# define WIN_Y 1080
+# define WIN_X 900
+# define WIN_Y 900
 # define PRECISION 17
 # define LIMIT 4
 # define PLANE_SHIFT 0.2
@@ -145,14 +145,18 @@ int			mouse_input(int mouse_button, int x, int y, t_data *data);
 void		on_scroll_up(t_data *data);
 void		on_scroll_down(t_data *data);
 
-/*============== UTILS ==============*/
+/*============ BETTER ZOOM ============*/
+
+void	local_zoom(t_data *data, int x, int y, double zoom_factor);
+
+/*=============== UTILS ===============*/
 
 int			free_exit(t_data *data);
 double		ft_atod(char *str);
 int			is_number(char *str);
 void		display_instructions(t_data *data);
 
-/*============ MATH UTILS ============*/
+/*============= MATH UTILS ============*/
 
 double		lerp(double unscaled, double new_min,
 				double new_max, double old_max);

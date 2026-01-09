@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/06 15:21:51 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/09 10:51:16 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/09 11:04:40 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -114,7 +114,7 @@ void	display_instructions(t_data *data)
 	mlx_string_put(data->mlx, data->win, 10, 95, WHITE,
 		"    / * : change colours");
 	mlx_string_put(data->mlx, data->win, 10, 110, WHITE,
-		"    Space : animate Julia set");
+		"    Space: animate Julia set");
 	mlx_string_put(data->mlx, data->win, 10, 125, RED,
-		"    Esc : quit program");
+		"    Esc: quit program");
 }
