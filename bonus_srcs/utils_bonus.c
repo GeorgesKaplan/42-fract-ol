@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/06 15:21:51 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/09 11:04:40 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/09 20:46:05 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,7 +108,7 @@ void	display_instructions(t_data *data)
 	mlx_string_put(data->mlx, data->win, 10, 50, WHITE,
 		"    Mouse wheel: zoom in/out");
 	mlx_string_put(data->mlx, data->win, 10, 65, WHITE,
-		"    Arrow keys: move around");
+		"    Arrow keys: move around (you can also click and drag)");
 	mlx_string_put(data->mlx, data->win, 10, 80, WHITE,
 		"    + - : increase / decrease precision");
 	mlx_string_put(data->mlx, data->win, 10, 95, WHITE,

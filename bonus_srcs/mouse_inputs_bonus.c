@@ -6,13 +6,13 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/05 14:07:46 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/09 20:39:56 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/09 20:42:30 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "fractol_bonus.h"
 
-int mouse_press(int button, int x, int y, t_data *data)
+int	mouse_press(int button, int x, int y, t_data *data)
 {
 	if (button == Button1)
 	{

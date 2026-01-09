@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 11:42:27 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/09 20:39:28 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/09 20:44:56 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,8 +20,8 @@
 # include <X11/keysym.h>
 # include <sys/time.h>
 
-# define WIN_X 900
-# define WIN_Y 900
+# define WIN_X 400
+# define WIN_Y 400
 # define PRECISION 17
 # define LIMIT 4
 # define PLANE_SHIFT 0.2
