@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/05 13:05:35 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/08 21:52:05 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/09 20:24:46 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,6 +57,7 @@ void	on_plus_pressed(t_data *data)
 
 void	on_minus_pressed(t_data *data)
 {
-	data->precision -= 1;
+	if (data->precision > 1)
+		data->precision -= 1;
 	draw_fractal(data);
 }
