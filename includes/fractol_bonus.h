@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 11:42:27 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/09 12:44:44 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/09 20:39:28 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -153,7 +153,6 @@ void		on_space_pressed(t_data *data);
 
 /*=========== MOUSE INPUTS ===========*/
 
-int			mouse_input(int mouse_button, int x, int y, t_data *data);
 int			mouse_press(int button, int x, int y, t_data *d);
 int			mouse_release(int button, int x, int y, t_data *d);
 int			mouse_move(int x, int y, t_data *d);
