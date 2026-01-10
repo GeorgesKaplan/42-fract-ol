@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/05 15:28:29 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/10 14:44:11 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/10 14:49:39 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,6 @@
 int	validate_input(int ac, char *av[])
 {
 	if (ac < 2)
-
 		return (0);
 	else if ((ft_strncmp(av[1], "mandelbrot", 10) == 0
 			|| ft_strncmp(av[1], "tricorn", 7) == 0) && ac == 2)
