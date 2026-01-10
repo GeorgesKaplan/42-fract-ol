@@ -27,15 +27,16 @@ OBJS_DIR = objs/
 OBJS = $(SRCS:$(SRCS_DIR)%.c=$(OBJS_DIR)%.o)
 BONUS_OBJS = $(BONUS_SRCS:$(BONUS_SRCS_DIR)%.c=$(OBJS_DIR)%.o)
 
-LIBFT = libft/libft.a
+MLX_DIR = minilibx/
+MLX_TGZ = minilibx-linux.tgz
 MLX = minilibx/libmlx_Linux.a
+LIBFT = libft/libft.a
 
 all: subdir $(NAME)
 	@echo "fractol created!"
 
 $(NAME): $(OBJS)
 	@echo "Creating program."
-	@cd minilibx && ./configure && cd ..
 	@$(CC) $(CC_FLAGS) $(INCLUDES) $(MLX_FLAGS) $(OBJS) $(LIBFT) $(MLX) -o $(NAME)
 
 $(OBJS_DIR)%.o: $(SRCS_DIR)%.c
@@ -48,11 +49,19 @@ $(OBJS_DIR)%.o: $(BONUS_SRCS_DIR)%.c
 	@mkdir -p $(OBJS_DIR)
 	@$(CC) $(CC_FLAGS) $(INCLUDES) -c $< -o $@
 
+$(MLX_DIR):
+	@test -f $(MLX_TGZ) || (echo "Missing $(MLX_TGZ)" && exit 1)
+	@rm -rf $(MLX_DIR)
+	@echo "Extracting MiniLibX..."
+	@tar -xzf $(MLX_TGZ)
+	@mv minilibx-linux $(MLX_DIR)
+
 clean:
 	@clear
 	@echo "Removing object files."
 	@rm -f $(OBJS) $(BONUS_OBJS)
 	@$(MAKE) clean -C libft/
+	@$(MAKE) clean -C $(MLX_DIR)
 
 fclean: clean
 	@echo "Removing program file."
@@ -61,9 +70,11 @@ fclean: clean
 
 re: fclean all
 
-subdir:
+subdir: $(MLX_DIR)
 	@echo "Fetching libft."
 	@$(MAKE) -C libft
+	@echo "Fetching minilibx."
+	@cd $(MLX_DIR) && ./configure && cd ..
 
 bonus: subdir $(BONUS_OBJS)
 	@$(CC) $(CC_FLAGS) $(INCLUDES) $(MLX_FLAGS) $(BONUS_OBJS) $(LIBFT) $(MLX) -o $(NAME)

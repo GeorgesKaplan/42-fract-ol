@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/07 12:44:39 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/10 10:52:54 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/10 12:03:21 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,6 +93,8 @@ int	animate_julia(t_data *data)
 	gettimeofday(&now, NULL);
 	delta = (now.tv_sec - start.tv_sec)
 		+ (now.tv_usec - start.tv_usec) / 1e6;
+	if (delta < 1.0 / 60.0)
+		return (0);
 	if (ft_strncmp(data->set, "julia", 5) == 0 && data->is_animating)
 	{
 		data->c.r = data->input.r * cos(delta);
