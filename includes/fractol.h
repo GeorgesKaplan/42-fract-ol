@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 11:42:27 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/08 21:01:00 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/10 14:39:20 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -121,7 +121,7 @@ void		print_instructions(void);
 /*============ KEY INPUTS ============*/
 
 int			key_input(int keycode, t_data *data);
-void		on_escape_pressed(t_data *data);
+int			on_escape_pressed(t_data *data);
 void		on_plus_pressed(t_data *data);
 void		on_minus_pressed(t_data *data);
 
