@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/05 13:05:35 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/09 20:24:46 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/10 14:43:55 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,9 +39,10 @@ int	key_input(int keycode, t_data *data)
 	return (keycode);
 }
 
-void	on_escape_pressed(t_data *data)
+int	on_escape_pressed(t_data *data)
 {
 	mlx_loop_end(data->mlx);
+	return (0);
 }
 
 void	on_enter_pressed(t_data *data)

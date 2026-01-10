@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 11:41:36 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/09 20:39:44 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/10 14:43:09 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,10 @@ int	main(int ac, char *av[])
 	t_data	data;
 
 	if (!validate_input(ac, av))
+	{
+		print_instructions();
 		return (-1);
+	}
 	parse_input(&data, av);
 	init_data(&data);
 	draw_fractal(&data);
@@ -69,7 +72,7 @@ int	main(int ac, char *av[])
 	mlx_hook(data.win, ButtonRelease, ButtonReleaseMask, mouse_release, &data);
 	mlx_hook(data.win, MotionNotify, PointerMotionMask, mouse_move, &data);
 	mlx_hook(data.win, DestroyNotify,
-		StructureNotifyMask, free_exit, &data);
+		StructureNotifyMask, on_escape_pressed, &data);
 	mlx_loop_hook(data.mlx, animate_julia, &data);
 	mlx_loop(data.mlx);
 	free_exit(&data);
