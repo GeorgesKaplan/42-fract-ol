@@ -6,7 +6,7 @@
 /*   By: dnantet <dnantet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/07 12:44:39 by dnantet           #+#    #+#             */
-/*   Updated: 2026/01/09 12:52:03 by dnantet          ###   ########.fr       */
+/*   Updated: 2026/01/10 10:52:54 by dnantet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,7 +86,7 @@ int	animate_julia(t_data *data)
 {
 	static struct timeval	start;
 	struct timeval			now;
-	long int				delta;
+	double					delta;
 
 	if (start.tv_sec == 0)
 		gettimeofday(&start, NULL);
